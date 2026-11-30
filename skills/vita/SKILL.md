@@ -1,7 +1,7 @@
 ---
 name: vita
-description: Geenuga Vita — keeps the family's days in order. Today and the week (to-dos, deadlines, routines and the agenda), the meals of the week and the shopping list, money (fixed expenses, budgets, savings goals) and personal goals with their habits and workouts. Use it when the user asks "what do we have to do today / this week?", wants to add, move or tick a to-do, a deadline or an event, decide what to eat this week, make the shopping list, look at the month's spending or a bill to come, or work on a goal.
-argument-hint: "[oggi | settimana | pasti | spesa | soldi | obiettivi]"
+description: Geenuga Vita — keeps the family's days in order. Today and the week (to-dos, deadlines, routines and the agenda), the meals of the week and the shopping list, money (fixed expenses, budgets, savings goals), personal goals with their habits and workouts, and the packs and vouchers already paid for (entries, lessons, gift cards, passes). Use it when the user asks "what do we have to do today / this week?", wants to add, move or tick a to-do, a deadline or an event, decide what to eat this week, make the shopping list, look at the month's spending or a bill to come, work on a goal, or says they used an entry, a voucher or a pack ("the dogs went to daycare today").
+argument-hint: "[oggi | settimana | pasti | spesa | soldi | obiettivi | pacchetti]"
 ---
 
 # Geenuga Vita: the days in order
@@ -19,7 +19,7 @@ belongs to the family, never private. You record, you never pay, buy or move mon
 ## Start
 
 1. `geenuga_products`. The agenda, to-dos, views and money work with every Geenuga account; meals, shopping, goals
-   and health need Geenuga Vita. If the user asks for one of those and Vita is not there, say they can start it from
+   health and packs need Geenuga Vita. If the user asks for one of those and Vita is not there, say they can start it from
    their Geenuga account, and stop.
 2. `life_setup`: if the guided set-up is in progress (`onboarding.status` is `active`), do it first, a few questions at a time. The
    first step is where they want to begin (days, meals, goals, money): it decides the other steps. Save only what
@@ -34,9 +34,11 @@ belongs to the family, never private. You record, you never pay, buy or move mon
    cannot tell who is asking and they are more than one, ask once).
 2. `life_events` for today.
 3. With money in use: `life_money` → fixed expenses and income arriving in the next few days.
-4. Tell the day in order: first what has a time (events and timed to-dos together), then the to-dos without a time,
+4. With Geenuga Vita: `life_packs` → name the packs that end within 14 days (`expiresSoon`) or that at this pace will
+   not be finished (`pace.atRisk`), with what is left.
+5. Tell the day in order: first what has a time (events and timed to-dos together), then the to-dos without a time,
    then what is late. Short: a morning briefing, not a report.
-5. Offer the obvious next moves and do the ones they accept: tick what is done (`life_todo_check`), move what will
+6. Offer the obvious next moves and do the ones they accept: tick what is done (`life_todo_check`), move what will
    not happen today (`life_todo_update` with a new day), add what they mention while talking.
 
 ## settimana
@@ -44,7 +46,8 @@ belongs to the family, never private. You record, you never pay, buy or move mon
 1. `life_view` with «week» and `life_events` from Monday to Sunday.
 2. Day by day: what is fixed, what has to be done, who does it. Point out the crowded days, the deadlines that fall
    in the week and the to-dos with no one assigned.
-3. With Geenuga Vita: `life_meals` for the same week. If dinners are still empty, offer `pasti`.
+3. With Geenuga Vita: `life_meals` for the same week. If dinners are still empty, offer `pasti`. And `life_packs`:
+   the packs that end within 14 days or are at risk (how many a week it takes to finish them).
 4. Propose at most three changes (move, assign, drop) and apply only the ones they say yes to.
 
 ## Adding and changing things
@@ -124,6 +127,28 @@ their own session, and **you stop before the payment, always** ([web-rules.md](.
 
 Never prescribe diets, calories to eat or a weight to reach, and never comment on body weight. If a goal looks
 extreme or risky, or a trend looks worrying, say so gently and suggest seeing a doctor.
+
+## pacchetti
+
+Things already paid for and still to use: entries and lessons (`entries`), gift cards and credit (`credit`, in €),
+vouchers for one thing (`voucher`), time passes (`pass`, only the end date counts).
+
+1. **When they say they used something** ("the dogs went to daycare today", "Leo had his swimming lesson"):
+   `life_packs` to find the pack, then `life_pack_use` (by default today, one each for everyone in the pack;
+   `beneficiaries` for only some, `quantity` for more or for the amount spent from a credit, `date` for another day).
+   Answer with what is left for each. If Geenuga refuses because not enough is left, say so with the number. If it
+   was a mistake: `life_pack_use_delete` with the use id.
+2. **A new pack**: `life_pack_save` with **only the facts they give you**: name, kind, how many each, who uses it,
+   price, when they bought it, until when it is valid. Never invent prices, quantities or end dates: if they say
+   "valid for two months", ask from when (or count from the purchase day and say so). The end date becomes a deadline
+   with reminders by itself (by default 14 and 3 days before): do not add it as a to-do.
+3. **Looking at the packs** (`life_packs`): what is left, what it is worth, the pace (`pace`: how many a week to
+   finish in time, and whether some will be left over at this pace). Suggest, without pushing, a pace that finishes
+   them.
+4. Finished or no longer needed: status `archived` with `life_pack_save`; delete (`life_pack_delete`) only if they
+   ask.
+
+You never buy, renew or write to whoever sold the pack: the counts are the ones the family logs.
 
 ## Close
 
