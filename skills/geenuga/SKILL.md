@@ -57,6 +57,10 @@ other person) are entered only in the app: say so and give the `appLink`.
      criteria → `home_set_search`; a car → `auto`; something to remember, an appointment, the meals, a bill → `vita`;
    - if it needs an action towards third parties (writing to an agency, booking a viewing, saving a search on a
      portal), **do not do it**: prepare the text and ask for an explicit yes in the chat;
+   - a viewing they **already agreed** with the agency, on a day and time they confirm: record it with
+     `home_save_visit` (who comes by name in `participants`; without, everyone who uses Geenuga Casa). With its `id`
+     the same tool moves it (a new `date`) or marks it done; `home_cancel_visit` when it is off. Geenuga puts it in
+     the family calendar, emails everyone and sends the reminders: no event or to-do by hand;
    - close it with `home_answer_request` (short Markdown: what you did, what you found, what you need from them).
    - **They mention you with @** (`toDo.mentions`): comments on a home where the couple writes «@Claude …». Read the
      conversation (`home_comments`), do what they ask with the same rules as the requests and answer there, on the
