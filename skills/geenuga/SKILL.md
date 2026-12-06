@@ -85,6 +85,10 @@ other person) are entered only in the app: say so and give the `appLink`.
 8. **What to know** (the `da-sapere` skill): for the 1–3 homes that matter most (favourites or with a viewing
    scheduled) read `home_dossier`. If it is empty, offer to prepare it; if there are open blocking questions or
    contradictions, say so calmly in the report, with the next three questions. Never insist: it is optional.
+   **What it is like to live there** (the `quartiere` skill): for the same homes, if the dossier has no finding yet
+   that begins with «Neighbourhood — round of…» (in the family's language), research the neighbourhood when a viewing
+   is scheduled (before the viewing: that is when it is needed), and offer it for the others. Ask whether they have
+   screenshots or links to pass on; the public groups of the town only with a yes in the chat.
 9. **Works to research** (`toDo.worksToResearch`): the works the family wrote for a home («electric gate», «bathroom
    to redo»). Follow the `lavori` skill for each one: how it is done, the options with cost range and sources, permits and
    bonus, steps and 3–5 suppliers near the home. Never contact a supplier without a yes.

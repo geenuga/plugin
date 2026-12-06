@@ -21,6 +21,7 @@ You need a Geenuga account (https://geenuga.com). The tools only see the data of
 | `aggiorna-annunci` | Checks your saved homes again: still online? price drops? |
 | `punto-situazione` | An honest summary of where you are and the next three steps |
 | `da-sapere` | What to know about a home before signing: the questions an expert would ask, the answers with their source, contradictions, the text for the agency |
+| `quartiere` | What it is like to live there, before the viewing: how the area works and what residents complain about (waste, parking, noise, building works, services), from the municipality, the local press and what you pass on, with sources; never about people |
 | `lavori` | The works on a home, each a small project: how it is done, the options with cost range and sources, permits and tax bonus, steps, suppliers nearby and their quotes |
 | `mutuo` | Mortgage: compares offers (monthly payment, total cost, APRC), looks up today's rates, reads the bank's ESIS (PIES), tracks the documents |
 | `auto` | Geenuga Auto: searches cars, finds the market price, checks km and scams, compares the real monthly cost and the payment options |

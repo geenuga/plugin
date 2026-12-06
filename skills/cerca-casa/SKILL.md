@@ -66,6 +66,9 @@ name**, not the neighbourhoods.
   with «<search>»").
 - Instead of a chat report, **a message in the app** (`home_message`) only if there is something to say (new homes,
   price drops, a site that blocked you). Nothing new → no message.
+- **Then the neighbourhood of the homes with a viewing scheduled**: follow the `quartiere` skill in `automatica`
+  mode (municipality, service companies and press only; never the groups), for the homes that do not have the
+  summary of the round yet. What to look at during the viewing goes in the same message.
 - **Then the prices of the saved homes**: if `home_overview` → `toDo.toRecheck.count` is more than 0, follow the
   `aggiorna-annunci` skill in automatic mode (price drops and removed listings go in the same message).
 - Close the tabs you opened.

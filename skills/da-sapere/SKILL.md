@@ -92,6 +92,14 @@ reassuring and a worrying answer look like.
   questions.
 - Items the family removed stay removed.
 
+## The neighbourhood
+
+What it is like to live around the home (waste, parking, noise, building works, services) has its own skill,
+`quartiere`, with its own rules ([neighbourhood.md](../../references/neighbourhood.md)): things and never people, no
+crime news, the groups of the town only with a yes. What it finds lives here in the dossier, in the `area` section,
+with the topic as the first word. If the family asks «dig into the area» or brings a screenshot from a group, follow
+that one.
+
 ## Do not
 
 - No obvious or filler questions, no duplicates.

@@ -31,6 +31,9 @@ history, viewings, both partners' notes. To put the best side by side: `home_com
   the area).
 - **What is missing**: useful data not yet there (cadastral income for exact taxes, condominium fees, energy class),
   viewings to book, documents to ask for, the mortgage pre-approval if they are about to make an offer.
+- **The neighbourhood**: for the candidates, what is known about living there (`home_dossier` → findings in the
+  `area` section). If a home with a viewing coming up has no neighbourhood research yet (the `quartiere` skill), put
+  it among the next steps.
 - **The market**: price drops, removed listings, how long since the last search round.
 - **The path**: which step they are at and what comes next.
 
